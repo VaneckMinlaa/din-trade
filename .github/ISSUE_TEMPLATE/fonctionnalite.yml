@@ -1,0 +1,31 @@
+name: Fonctionnalité
+description: Une exigence du cahier des charges à réaliser
+labels: [feat]
+body:
+  - type: input
+    id: exigences
+    attributes:
+      label: Exigences
+      description: Identifiants du cahier des charges
+      placeholder: EF-ORI-02, RG-03
+    validations:
+      required: true
+  - type: input
+    id: dates
+    attributes:
+      label: Dates
+      placeholder: "Début : 2027-01-03 · Échéance : 2027-01-09"
+  - type: textarea
+    id: objectif
+    attributes:
+      label: Objectif
+    validations:
+      required: true
+  - type: textarea
+    id: criteres
+    attributes:
+      label: Critères d'acceptation
+      value: |
+        - [ ]
+        - [ ] Tests unitaires et d'intégration
+        - [ ] Documentation OpenAPI à jour
