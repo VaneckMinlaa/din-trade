@@ -1,0 +1,79 @@
+{
+  "realm": "din-trade",
+  "enabled": true,
+  "displayName": "DiN Trade",
+  "internationalizationEnabled": true,
+  "supportedLocales": [
+    "fr",
+    "en"
+  ],
+  "defaultLocale": "fr",
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "roles": {
+    "realm": [
+      {
+        "name": "GERANT"
+      },
+      {
+        "name": "RESPONSABLE_EXPORT"
+      },
+      {
+        "name": "COMPTABLE"
+      },
+      {
+        "name": "ACHETEUR"
+      },
+      {
+        "name": "TRANSITAIRE"
+      },
+      {
+        "name": "ADMIN_PLATEFORME"
+      },
+      {
+        "name": "SUPPORT"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "din-web",
+      "name": "DiN Trade Web",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "http://localhost:4200/*"
+      ],
+      "webOrigins": [
+        "http://localhost:4200"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:4200/*"
+      }
+    }
+  ],
+  "users": [
+    {
+      "username": "demo.export",
+      "enabled": true,
+      "email": "demo.export@din-trade.local",
+      "emailVerified": true,
+      "firstName": "Demo",
+      "lastName": "Export",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "GERANT",
+        "RESPONSABLE_EXPORT"
+      ]
+    }
+  ]
+}

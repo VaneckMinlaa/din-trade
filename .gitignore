@@ -1,0 +1,32 @@
+# Java / Maven
+target/
+*.class
+*.log
+hs_err_pid*
+
+# IDE
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+.settings/
+.project
+.classpath
+.factorypath
+.sts4-cache/
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+coverage/
+
+# Environnement et secrets
+.env
+*.pem
+*.key
+
+# Système
+.DS_Store
+Thumbs.db
+desktop.ini
