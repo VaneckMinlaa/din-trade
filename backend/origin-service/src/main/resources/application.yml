@@ -4,6 +4,9 @@ server:
 spring:
   application:
     name: origin-service
+  mvc:
+    problemdetails:
+      enabled: true  # erreurs au format RFC 9457 (chapitre 24)
   threads:
     virtual:
       enabled: true

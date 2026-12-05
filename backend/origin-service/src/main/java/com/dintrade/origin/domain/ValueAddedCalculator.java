@@ -29,9 +29,11 @@ public class ValueAddedCalculator {
             .filter(m -> !isOriginating(exportCountry, m))
             .map(Material::customsValue)
             .reduce(BigDecimal.ZERO, BigDecimal::add);
+        // Troncature (et non arrondi au plus proche) : la valeur ajoutée n'est jamais surestimée,
+        // sinon un produit à 39,995 % passerait un seuil de 40 % qu'il n'atteint pas.
         BigDecimal pct = exWorksPrice.subtract(nonOriginating)
             .multiply(BigDecimal.valueOf(100))
-            .divide(exWorksPrice, 2, RoundingMode.HALF_UP);
+            .divide(exWorksPrice, 2, RoundingMode.DOWN);
         return new ValueAddedResult(nonOriginating, pct);
     }
 

@@ -1,4 +1,6 @@
 -- Schéma initial du service tariff
+-- Données de référence communes à toutes les entreprises (pas de company_id),
+-- historisées : une nouvelle version de barème ne modifie jamais l'ancienne (RG-23).
 CREATE TABLE country (
     code CHAR(2) PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
@@ -24,3 +26,17 @@ CREATE TABLE tariff_line (
     schedule_version INTEGER NOT NULL
 );
 CREATE UNIQUE INDEX uq_tariff_line ON tariff_line(hs_code, importer_country, year, schedule_version);
+
+-- Patron outbox (ADR 0003) : une ligne par événement, écrite dans la même transaction
+-- que la donnée. Les colonnes reprennent l'enveloppe DomainEvent (chapitre 25).
+CREATE TABLE outbox_event (
+    id UUID PRIMARY KEY,
+    company_id UUID,
+    aggregate_id UUID NOT NULL,
+    type VARCHAR(80) NOT NULL,
+    schema_version INTEGER NOT NULL DEFAULT 1,
+    payload JSONB NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    published_at TIMESTAMPTZ
+);
+CREATE INDEX idx_outbox_unpublished ON outbox_event(created_at) WHERE published_at IS NULL;

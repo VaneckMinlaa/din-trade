@@ -42,4 +42,12 @@ class ValueAddedCalculatorTest {
             List.of(new Material("Inconnue", null, new BigDecimal("10"), true)));
         assertThat(r.valueAddedPct()).isEqualByComparingTo("90.00");
     }
+
+    @Test
+    void neSurestimeJamaisLaValeurAjouteeAuVoisinageDUnSeuil() {
+        // VA exacte = 39,995 % : ne doit pas devenir 40,00 % (seuil franchi à tort).
+        ValueAddedResult r = calculator.compute("CI", new BigDecimal("20000"),
+            List.of(new Material("Sucre", "BR", new BigDecimal("12001"), false)));
+        assertThat(r.valueAddedPct()).isEqualByComparingTo("39.99");
+    }
 }

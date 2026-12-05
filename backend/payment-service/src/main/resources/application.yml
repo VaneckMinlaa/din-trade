@@ -4,6 +4,9 @@ server:
 spring:
   application:
     name: payment-service
+  mvc:
+    problemdetails:
+      enabled: true  # erreurs au format RFC 9457 (chapitre 24)
   threads:
     virtual:
       enabled: true
@@ -32,3 +35,8 @@ management:
     web:
       exposure:
         include: health,info,prometheus
+
+din:
+  security:
+    # Notifications des prestataires : sans jeton, mais signature vérifiée obligatoirement (RG-14).
+    public-paths: /api/v1/payments/callbacks/**

@@ -22,8 +22,8 @@ din-trade/
 
 | Outil | Version |
 |---|---|
-| Java (JDK) | 21 |
-| Maven | 3.9 ou plus |
+| Java (JDK, pas seulement JRE) | 21 |
+| Maven | inutile : le wrapper `./mvnw` télécharge Maven 3.9.11 |
 | Node.js | 22.12 ou plus |
 | Docker Desktop | récent, avec Docker Compose |
 | Git | récent |
@@ -37,14 +37,18 @@ docker compose -f infra/docker-compose.yml --env-file .env up -d
 
 # 2. Backend
 cd backend
-mvn clean verify
-mvn -pl origin-service spring-boot:run     # exemple : lancer un service
+./mvnw clean install                        # Windows : mvnw.cmd clean install
+./mvnw -pl origin-service spring-boot:run   # exemple : lancer un service
 
 # 3. Frontend
 cd frontend
-npm install
+npm ci
 npm start                                   # http://localhost:4200
 ```
+
+Si un port est déjà pris sur le poste (par exemple un PostgreSQL installé localement sur 5432),
+changer `POSTGRES_PORT` dans `.env` et lancer les services avec `DB_PORT` à la même valeur.
+Le port HTTP d'un service se change avec `SERVER_PORT`.
 
 ## Services et ports
 
